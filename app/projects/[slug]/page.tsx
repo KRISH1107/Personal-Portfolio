@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import AreaHeader from "@/components/AreaHeader";
 import { projects } from "@/lib/projects";
 
 export function generateStaticParams() {
@@ -45,46 +46,60 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
+  const index = projects.indexOf(project);
+  const next = projects[(index + 1) % projects.length];
+
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-20">
-      <Link
-        href="/projects"
-        className="mb-8 inline-block text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
-      >
-        ← Back to projects
-      </Link>
+    <main>
+      <AreaHeader title={project.title} place="Duke Chapel" view={{ x: 480, y: 120 }} />
 
-      <header className="mb-8 flex flex-col gap-4">
-        <h1 className="text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl">
-          {project.title}
-        </h1>
-        <ul className="flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <li
-              key={tag}
-              className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
-            >
-              {tag}
-            </li>
-          ))}
-        </ul>
-      </header>
+      <div className="mx-auto w-full max-w-5xl px-5 py-12">
+        <Link href="/projects" className="mb-6 inline-flex items-center gap-2 font-bold text-sky hover:text-gold">
+          <span className="caret caret-left" aria-hidden="true" />
+          Back to projects
+        </Link>
 
-      <p className="text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
-        {project.longDescription ?? project.blurb}
-      </p>
+        <article className="frame">
+          <div className="grid gap-6 p-2 sm:p-4 md:grid-cols-[auto_1fr]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/art/item-${project.slug}.png`} alt="" width={192} height={192} className="pixelated" />
+            <div>
+              <h2 className="title text-2xl">About this project</h2>
+              <p className="mt-2 max-w-prose text-lg leading-normal text-zinc-100">
+                {project.longDescription ?? project.blurb}
+              </p>
+              <h3 className="mt-6 mb-3 font-bold text-gold">Built with</h3>
+              <ul className="flex flex-wrap gap-3 px-0.5">
+                {project.tags.map((tag) => (
+                  <li key={tag} className="chip">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn frame frame-btn mt-7"
+                >
+                  <span className="caret" aria-hidden="true" />
+                  View on GitHub
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
 
-      <div className="mt-10 flex gap-6 text-sm font-medium">
-        {project.github && (
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-50"
-          >
-            View on GitHub →
-          </a>
-        )}
+        <Link href={`/projects/${next.slug}`} className="frame frame-card mt-6 flex items-center gap-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/art/item-${next.slug}.png`} alt="" width={48} height={48} className="pixelated ml-1" />
+          <span className="flex-1">
+            <span className="block text-sm text-zinc-300">Next project</span>
+            <span className="title text-xl">{next.title}</span>
+          </span>
+          <span className="caret mr-1 text-sky" aria-hidden="true" />
+        </Link>
       </div>
     </main>
   );

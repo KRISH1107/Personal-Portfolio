@@ -173,7 +173,7 @@ export default function SportsAdmin({ store, authenticated }: SportsAdminProps) 
             key={id}
             type="button"
             onClick={() => switchLeague(id)}
-            className={`rounded-full px-4 py-2 text-sm font-semibold ${
+            className={`px-4 py-2 text-sm font-semibold ${
               league === id
                 ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
                 : "border border-zinc-200 dark:border-zinc-700"

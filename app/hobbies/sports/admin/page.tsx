@@ -18,7 +18,7 @@ export default async function SportsAdminPage() {
   ]);
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-20">
+    <main className="mx-auto w-full max-w-4xl px-5 py-16">
       <div className="mb-8">
         <Link
           href="/hobbies/sports"

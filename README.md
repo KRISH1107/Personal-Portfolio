@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# krishpatel.xyz
 
-## Getting Started
-
-First, run the development server:
+Krish Patel's portfolio, built as a 16-bit RPG set on Duke's West Campus.
+Next.js 16 (App Router), React 19, Tailwind CSS 4.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where to edit things
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+| --- | --- |
+| Projects | `lib/projects.ts` (add `public/art/item-<slug>.png` for a new project) |
+| Jobs, internships, research, education | `lib/experience.ts` |
+| Skills | `lib/skills.ts` ("used in" links come from project tags) |
+| Name, year, level, current quest | `lib/profile.ts` (bump `level` and `year` each fall) |
+| Campus hotspots in explore mode | `lib/world.ts` |
+| Links | `lib/socials.ts` |
+| Travel map / sports rankings | `lib/travel.ts` / `data/sports/store.json` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The XP bar is the real percentage of the current academic year completed.
 
-## Learn More
+## Artwork
 
-To learn more about Next.js, take a look at the following resources:
+`design/concept.webp` is the concept art. `scripts/art` turns it into the layered,
+true-grid sprites in `public/art` (sky, clouds, campus, window lights, banner,
+character, icons) with every piece of baked-in UI painted out, so the whole
+interface is real HTML.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pip install pillow numpy scipy opencv-python-headless fonttools brotli
+python3 scripts/art/plate.py /tmp/art    # clean plate (the directory must exist)
+python3 scripts/art/layers.py /tmp/art   # layers and sprites
+python3 scripts/art/ui.py                # frames, item sprites, icon, social card
+python3 scripts/art/fonts.py <ttf dir>   # pixel fonts from Zilla Slab + Share Tech
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Fonts are OFL derivatives; see `app/fonts/OFL.txt`.

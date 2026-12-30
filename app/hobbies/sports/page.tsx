@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AreaHeader from "@/components/AreaHeader";
 import HobbiesTabs from "@/components/sports/HobbiesTabs";
 import SportsDashboard from "@/components/sports/SportsDashboard";
 import { readSportsStore } from "@/lib/sports/store";
@@ -17,16 +18,12 @@ export default async function SportsPage() {
   const store = await readSportsStore();
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-20">
-      <header className="mb-8 flex flex-col gap-3">
-        <h1 className="text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl">
-          Hobbies
-        </h1>
-        <p className="text-base text-zinc-600 dark:text-zinc-400">
-          Personal NFL &amp; NBA power rankings — updated weekly, with full
+    <main>
+      <AreaHeader title="Hobbies" place="Road to Cameron Indoor" view={{ x: 190, y: 262 }}>
+        Personal NFL &amp; NBA power rankings — updated weekly, with full
           history.
-        </p>
-      </header>
+      </AreaHeader>
+      <div className="mx-auto w-full max-w-5xl px-5 py-12">
 
       <HobbiesTabs />
 
@@ -48,6 +45,7 @@ export default async function SportsPage() {
       </section>
 
       <SportsDashboard store={store} />
+      </div>
     </main>
   );
 }

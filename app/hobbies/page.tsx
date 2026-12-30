@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AreaHeader from "@/components/AreaHeader";
 import HobbiesTabs from "@/components/sports/HobbiesTabs";
 import TravelMap from "@/components/TravelMap";
 
@@ -17,15 +18,11 @@ export const metadata: Metadata = {
 
 export default function HobbiesPage() {
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-20">
-      <header className="mb-8 flex flex-col gap-3">
-        <h1 className="text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl">
-          Hobbies
-        </h1>
-        <p className="text-base text-zinc-600 dark:text-zinc-400">
-          A few things I care about when I&apos;m not shipping code.
-        </p>
-      </header>
+    <main>
+      <AreaHeader title="Hobbies" place="Beyond the Horizon" view={{ x: 583, y: 40 }}>
+        A few things I care about when I&apos;m not shipping code.
+      </AreaHeader>
+      <div className="mx-auto w-full max-w-5xl px-5 py-12">
 
       <HobbiesTabs />
 
@@ -41,6 +38,7 @@ export default function HobbiesPage() {
         </header>
         <TravelMap />
       </section>
+      </div>
     </main>
   );
 }

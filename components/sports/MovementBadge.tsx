@@ -8,7 +8,7 @@ type MovementBadgeProps = {
 export default function MovementBadge({ movement, delta }: MovementBadgeProps) {
   if (movement === "new") {
     return (
-      <span className="inline-flex min-w-[3.25rem] items-center justify-center rounded-full bg-sky-100 px-2 py-0.5 text-xs font-semibold tracking-wide text-sky-800 dark:bg-sky-950 dark:text-sky-300">
+      <span className="inline-flex min-w-[3.25rem] items-center justify-center bg-sky-100 px-2 py-0.5 text-xs font-semibold tracking-wide text-sky-800 dark:bg-sky-950 dark:text-sky-300">
         NEW
       </span>
     );
