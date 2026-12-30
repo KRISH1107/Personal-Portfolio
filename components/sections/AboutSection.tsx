@@ -1,25 +1,11 @@
-import type { Metadata } from "next";
-import Link from "next/link";
 import AboutHeadshot from "@/components/AboutHeadshot";
 import AreaHeader from "@/components/AreaHeader";
 import HobbyCard from "@/components/HobbyCard";
+import SectionLink from "@/components/SectionLink";
 import { hobbies } from "@/lib/hobbies";
 import { profile } from "@/lib/profile";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "A bit about Krish Patel — what I build, what I work with, and how to get in touch.",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: "About",
-    description:
-      "A bit about Krish Patel — what I build, what I work with, and how to get in touch.",
-    url: "/about",
-  },
-};
-
-export default function AboutPage() {
+export default function AboutSection() {
   /**
    * Remote headshot (must be allowlisted in `next.config.ts` under `images.remotePatterns`).
    *
@@ -30,8 +16,8 @@ export default function AboutPage() {
   const headshotFallbackSrc = "/headshot.jpg";
 
   return (
-    <main>
-      <AreaHeader title="About Me" place="Krish" view={{ x: 418, y: 248 }} krish>
+    <section id="about" className="world-section" aria-labelledby="about-title">
+      <AreaHeader id="about-title" title="About Me" place="Krish" view={{ x: 418, y: 248 }} krish>
         A bit about who I am and what I like building.
       </AreaHeader>
 
@@ -55,25 +41,25 @@ export default function AboutPage() {
                 example: I picked up Next.js while building it.
               </p>
               <div className="flex flex-wrap gap-3">
-                <Link href="/skills" className="btn frame frame-btn">
+                <SectionLink href="/#skills" className="btn frame frame-btn">
                   <span className="caret" aria-hidden="true" />
                   What I work with
-                </Link>
-                <Link href="/contact" className="btn frame frame-card">
+                </SectionLink>
+                <SectionLink href="/#contact" className="btn frame frame-card">
                   Get in touch
-                </Link>
+                </SectionLink>
               </div>
             </div>
           </div>
         </section>
 
-        <h2 className="display mt-14 mb-6 text-3xl">Side quests</h2>
+        <h3 className="display mt-14 mb-6 text-3xl">Side quests</h3>
         <div className="grid gap-5">
           {hobbies.map((hobby) => (
             <HobbyCard key={hobby.slug} hobby={hobby} />
           ))}
         </div>
       </div>
-    </main>
+    </section>
   );
 }

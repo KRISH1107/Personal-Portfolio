@@ -9,7 +9,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This is a Next.js 16 (App Router, Turbopack, React 19) portfolio site. Content is sourced from modules in `lib/`.
 
 - Dev server: `npm run dev` → `http://localhost:3000`
-- Routes: `/` (campus hero + explore mode), `/projects`, `/projects/[slug]`, `/experience`, `/skills`, `/about`, `/contact`, `/hobbies` (Travel)
+- Routes: `/` (one scroll: campus hero + explore mode, then `components/sections/*`), `/projects/[slug]`, `/hobbies` (Travel). `/experience`, `/projects`, `/skills`, `/about` and `/contact` redirect to `/#<section>`
 - Travel data: `lib/travel.ts` + photos in `public/images/travel/<code>/`
 - Scripts: `dev`, `build`, `start`, `lint`
 - Lint baseline is clean.

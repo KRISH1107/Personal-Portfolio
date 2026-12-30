@@ -1,18 +1,18 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import SectionLink from "@/components/SectionLink";
 import SocialIcon from "@/components/SocialIcon";
 import { socials } from "@/lib/socials";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/experience", label: "Experience" },
-  { href: "/projects", label: "Projects" },
-  { href: "/skills", label: "Skills" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { id: "home", href: "/", label: "Home" },
+  { id: "experience", href: "/#experience", label: "Experience" },
+  { id: "projects", href: "/#projects", label: "Projects" },
+  { id: "skills", href: "/#skills", label: "Skills" },
+  { id: "about", href: "/#about", label: "About" },
+  { id: "contact", href: "/#contact", label: "Contact" },
 ];
 
 const iconOrder = ["GitHub", "LinkedIn", "Email"];
@@ -41,8 +41,27 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const [section, setSection] = useState("home");
+
+  const isActive = (id: string) =>
+    pathname === "/" ? section === id : pathname.startsWith(`/${id}`);
+
+  // follow the scroll: the current section is the one crossing 40% down the screen
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries.find((entry) => entry.isIntersecting);
+        if (current) setSection(current.target.id);
+      },
+      { rootMargin: "-40% 0px -59% 0px" },
+    );
+    for (const { id } of navLinks) {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
+    }
+    return () => observer.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -59,20 +78,20 @@ export default function Navbar() {
   return (
     <header className="nav">
       <nav className="nav-bar" aria-label="Main">
-        <Link href="/" className="wordmark" aria-label="Duke, Krish Patel home" onClick={() => setOpen(false)}>
+        <SectionLink href="/" className="wordmark" aria-label="Duke, Krish Patel home" onClick={() => setOpen(false)}>
           Duke
-        </Link>
+        </SectionLink>
 
         <ul className="hidden lg:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <Link
+              <SectionLink
                 href={link.href}
                 className="nav-link"
-                aria-current={isActive(link.href) ? "page" : undefined}
+                aria-current={isActive(link.id) ? "true" : undefined}
               >
                 {link.label}
-              </Link>
+              </SectionLink>
             </li>
           ))}
         </ul>
@@ -104,15 +123,15 @@ export default function Navbar() {
           <ul className="flex flex-col">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link
+                <SectionLink
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  aria-current={isActive(link.href) ? "page" : undefined}
-                  className="flex items-center gap-3 px-3 py-2.5 text-lg aria-[current=page]:text-sky"
+                  aria-current={isActive(link.id) ? "true" : undefined}
+                  className="flex items-center gap-3 px-3 py-2.5 text-lg aria-[current=true]:text-sky"
                 >
                   <span className="caret text-gold" aria-hidden="true" />
                   {link.label}
-                </Link>
+                </SectionLink>
               </li>
             ))}
           </ul>
