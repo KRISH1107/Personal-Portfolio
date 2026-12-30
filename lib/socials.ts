@@ -17,7 +17,7 @@ export const socials: Social[] = [
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/krish-patel-bba59b242/",
+    href: "https://www.linkedin.com/in/krishpatel9/",
     handle: "in/krish-patel",
   },
 ];

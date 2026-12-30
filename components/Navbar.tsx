@@ -8,8 +8,8 @@ import { socials } from "@/lib/socials";
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/projects", label: "Projects" },
   { href: "/experience", label: "Experience" },
+  { href: "/projects", label: "Projects" },
   { href: "/skills", label: "Skills" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },

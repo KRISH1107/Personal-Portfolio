@@ -37,9 +37,9 @@ export const places: Place[] = [
   {
     id: "chapel",
     place: "Duke Chapel",
-    section: "Projects",
-    href: "/projects",
-    line: "The landmark everything is built around. Step inside to see what I've built.",
+    section: "Experience",
+    href: "/experience",
+    line: "The landmark at the heart of it all. Step inside and read about my journey.",
     box: { x: 455, y: 76, w: 50, h: 160 },
   },
   {
@@ -53,9 +53,9 @@ export const places: Place[] = [
   {
     id: "library",
     place: "Perkins + Rubenstein Libraries",
-    section: "Experience",
-    href: "/experience",
-    line: "Every chapter so far is on the shelf. Read about my journey.",
+    section: "Projects",
+    href: "/projects",
+    line: "Everything I've built is on the shelf. Pick one and take a look.",
     box: { x: 584, y: 196, w: 236, h: 62 },
   },
   {

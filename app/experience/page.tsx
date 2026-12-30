@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import AreaHeader from "@/components/AreaHeader";
 import { education, roles, type ExperienceEntry } from "@/lib/experience";
-import { projects } from "@/lib/projects";
 
-const description = "Krish Patel's journey so far: Duke University, projects and what comes next.";
+const description = "Krish Patel's experience: software engineering roles, research and studies at Duke University.";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -33,7 +31,7 @@ function Entry({ entry }: { entry: ExperienceEntry }) {
           {entry.org}
           {entry.location ? <span className="font-normal text-zinc-300">, {entry.location}</span> : null}
         </p>
-        <p className="mt-2 leading-normal text-zinc-100">{entry.summary}</p>
+        {entry.summary ? <p className="mt-2 leading-normal text-zinc-100">{entry.summary}</p> : null}
         {entry.highlights?.length ? (
           <ul className="mt-2 list-disc pl-5 text-zinc-200">
             {entry.highlights.map((item) => (
@@ -49,46 +47,25 @@ function Entry({ entry }: { entry: ExperienceEntry }) {
 export default function ExperiencePage() {
   return (
     <main>
-      <AreaHeader title="Experience" place="Perkins + Rubenstein Libraries" view={{ x: 690, y: 170 }}>
+      <AreaHeader title="Experience" place="Duke Chapel" view={{ x: 480, y: 52 }}>
         My journey so far.
       </AreaHeader>
 
       <div className="mx-auto w-full max-w-5xl px-5 py-14">
-        {roles.length ? (
-          <section className="mb-14">
-            <h2 className="display mb-6 text-3xl">Roles</h2>
-            <ol className="journey flex flex-col gap-6">
-              {roles.map((entry) => (
-                <Entry key={`${entry.org}-${entry.title}`} entry={entry} />
-              ))}
-            </ol>
-          </section>
-        ) : null}
-
         <section className="mb-14">
-          <h2 className="display mb-6 text-3xl">Education</h2>
+          <h2 className="display mb-6 text-3xl">Roles</h2>
           <ol className="journey flex flex-col gap-6">
-            {education.map((entry) => (
-              <Entry key={entry.org} entry={entry} />
+            {roles.map((entry) => (
+              <Entry key={`${entry.org}-${entry.title}`} entry={entry} />
             ))}
           </ol>
         </section>
 
         <section>
-          <h2 className="display mb-6 text-3xl">Things I&apos;ve built</h2>
-          <ol className="journey flex flex-col gap-5">
-            {projects.map((project) => (
-              <li key={project.slug} className="journey-stop">
-                <Link href={`/projects/${project.slug}`} className="frame frame-card flex items-center gap-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/art/item-${project.slug}.png`} alt="" width={48} height={48} className="pixelated ml-1 shrink-0" />
-                  <span className="flex-1">
-                    <span className="title block text-xl">{project.title}</span>
-                    <span className="block text-zinc-300">{project.tags.join(", ")}</span>
-                  </span>
-                  <span className="caret mr-1 text-sky" aria-hidden="true" />
-                </Link>
-              </li>
+          <h2 className="display mb-6 text-3xl">Education</h2>
+          <ol className="journey flex flex-col gap-6">
+            {education.map((entry) => (
+              <Entry key={entry.org} entry={entry} />
             ))}
           </ol>
         </section>

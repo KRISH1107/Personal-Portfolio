@@ -8,8 +8,8 @@ import { GRID, places, type Place } from "@/lib/world";
 const START = places.findIndex((place) => place.id === "chapel");
 
 const cards = [
-  { href: "/projects", art: "projects", title: "Projects", sub: "Explore what I've built" },
-  { href: "/experience", art: "experience", title: "Experience", sub: "My journey so far" },
+  { href: "/experience", art: "chapel", title: "Experience", sub: "My journey so far" },
+  { href: "/projects", art: "books", title: "Projects", sub: "Explore what I've built" },
   { href: "/skills", art: "skills", title: "Skills", sub: "What I work with" },
   { href: "/about", art: "about", title: "About Me", sub: "Learn more about me" },
 ];

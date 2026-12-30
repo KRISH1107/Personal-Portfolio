@@ -51,7 +51,7 @@ export default async function ProjectDetailPage({
 
   return (
     <main>
-      <AreaHeader title={project.title} place="Duke Chapel" view={{ x: 480, y: 120 }} />
+      <AreaHeader title={project.title} place="Perkins + Rubenstein Libraries" view={{ x: 690, y: 170 }} />
 
       <div className="mx-auto w-full max-w-5xl px-5 py-12">
         <Link href="/projects" className="mb-6 inline-flex items-center gap-2 font-bold text-sky hover:text-gold">
