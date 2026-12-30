@@ -14,11 +14,4 @@ export const hobbies: Hobby[] = [
       "Collecting stamps in the passport and stories along the way. Explore the places I've been on the map.",
     href: "/hobbies",
   },
-  {
-    slug: "sports",
-    title: "Sports",
-    blurb:
-      "Weekly NFL and NBA power rankings — full history, movers, and team trends.",
-    href: "/hobbies/sports",
-  },
 ];

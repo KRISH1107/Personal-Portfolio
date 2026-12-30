@@ -18,14 +18,6 @@ export type Place = {
 /** Ordered left to right, which is also the arrow-key order. */
 export const places: Place[] = [
   {
-    id: "cameron",
-    place: "Road to Cameron Indoor",
-    section: "Power Rankings",
-    href: "/hobbies/sports",
-    line: "Follow the banner to Cameron. My weekly NFL and NBA power rankings live here.",
-    box: { x: 146, y: 280, w: 56, h: 78 },
-  },
-  {
     id: "union",
     place: "Brodhead Center, West Union",
     section: "Contact",

@@ -20,7 +20,7 @@ npm run lint
 | Name, year, level, current quest | `lib/profile.ts` (bump `level` and `year` each fall) |
 | Campus hotspots in explore mode | `lib/world.ts` |
 | Links | `lib/socials.ts` |
-| Travel map / sports rankings | `lib/travel.ts` / `data/sports/store.json` |
+| Travel map | `lib/travel.ts` |
 
 The XP bar is the real percentage of the current academic year completed.
 

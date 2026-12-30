@@ -118,18 +118,8 @@ def globe(d):
     d.line((8, 22, 14, 22), fill=(240, 194, 92))
 
 
-def trophy(d):
-    g, h, s = (244, 190, 72), (255, 236, 160), (190, 120, 40)
-    d.arc((1, 3, 9, 11), 60, 300, fill=s)
-    d.arc((14, 3, 22, 11), 240, 120, fill=s)
-    d.polygon([(6, 1), (17, 1), (16, 10), (13, 13), (10, 13), (7, 10)], fill=g, outline=INK)
-    d.line((8, 3, 9, 9), fill=h)
-    d.rectangle((11, 13, 12, 17), fill=s)
-    d.rectangle((7, 18, 16, 21), fill=(66, 98, 200), outline=INK)
-
-
 for n, f in {"nba-predict": ball, "receipt-splitter": receipt, "basketball-form-analyzer": pose,
-             "portfolio": window, "travel": globe, "sports": trophy}.items():
+             "portfolio": window, "travel": globe}.items():
     sprite(n, f)
 
 
