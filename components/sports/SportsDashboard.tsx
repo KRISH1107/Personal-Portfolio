@@ -97,7 +97,7 @@ export default function SportsDashboard({ store }: SportsDashboardProps) {
                 setLeague(id);
                 setSelectedTeamId(null);
               }}
-              className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 ${
+              className={`px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 ${
                 league === id
                   ? "bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-900"
                   : "border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300"
@@ -113,7 +113,7 @@ export default function SportsDashboard({ store }: SportsDashboardProps) {
             id="week-select"
             value={activeWeekNumber}
             onChange={(event) => setWeek(Number(event.target.value))}
-            className="rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-800 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+            className="border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-800 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
           >
             {weeks.map((entry) => (
               <option key={entry.week} value={entry.week}>

@@ -18,15 +18,15 @@ export default function AboutHeadshot({
   const [didFallback, setDidFallback] = useState(false);
 
   return (
-    <div className="relative h-40 w-40 overflow-hidden rounded-full border border-zinc-200 bg-[rgb(88_104_120)] dark:border-zinc-800 dark:bg-[rgb(70_84_98)] sm:h-44 sm:w-44">
+    <div className="relative h-44 w-44 shrink-0 overflow-hidden border-4 border-zinc-700 bg-[rgb(70_84_98)]">
       <Image
         src={activeSrc}
         alt={alt}
         fill
         sizes="(max-width: 640px) 160px, 176px"
-        priority
+        preload
         unoptimized
-        className="object-contain p-2"
+        className="object-cover"
         onError={() => {
           if (!didFallback) {
             setDidFallback(true);

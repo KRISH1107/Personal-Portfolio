@@ -1,0 +1,30 @@
+import type { CSSProperties, ReactNode } from "react";
+import { GRID } from "@/lib/world";
+
+type AreaHeaderProps = {
+  title: string;
+  /** Campus place this page is "set" in */
+  place: string;
+  children?: ReactNode;
+  /** Centre column and top row of the artwork crop, in grid pixels */
+  view: { x: number; y: number };
+};
+
+/** Page header: a close-up of the same campus artwork the home page uses. */
+export default function AreaHeader({ title, place, children, view }: AreaHeaderProps) {
+  const style = {
+    "--ax": view.x / GRID.w,
+    // vertical offsets are relative to the art *width* because --k is a width
+    "--ay": view.y / GRID.w,
+  } as CSSProperties;
+
+  return (
+    <header className="area" style={style}>
+      <div className="mx-auto w-full max-w-5xl px-5 pb-5">
+        <p className="font-bold text-gold">{place}</p>
+        <h1 className="text-5xl sm:text-6xl">{title}</h1>
+        {children ? <p className="mt-2 max-w-2xl text-zinc-100">{children}</p> : null}
+      </div>
+    </header>
+  );
+}
