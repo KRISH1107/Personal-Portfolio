@@ -2,8 +2,7 @@
 export const profile = {
   name: "Krish Patel",
   school: "Duke University",
-  major: "Computer Science + Statistics",
-  majorShort: "CS + Statistics",
+  major: "Computer Science",
   /** One level per year of college. */
   level: 3,
   year: "third-year",

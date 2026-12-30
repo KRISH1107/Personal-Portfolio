@@ -27,11 +27,11 @@ export const roles: ExperienceEntry[] = [];
 
 export const education: ExperienceEntry[] = [
   {
-    title: "Computer Science + Statistics",
+    title: "BS in Computer Science",
     org: "Duke University",
     dates: "Third year",
     location: "Durham, NC",
     summary:
-      "Studying computer science and statistics, and putting both to work in side projects along the way.",
+      "Studying computer science, and putting it to work in side projects along the way.",
   },
 ];

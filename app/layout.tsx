@@ -44,7 +44,6 @@ export const metadata: Metadata = {
     "software engineer",
     "Duke University",
     "computer science",
-    "statistics",
     "portfolio",
     "Next.js",
     "machine learning",

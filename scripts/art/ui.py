@@ -149,7 +149,7 @@ d = ImageDraw.Draw(og)
 d.fontmode = "1"
 for off, col in ((4, (0, 8, 36)), (0, (255, 246, 223))):
     d.text((64 + off, 236 + off), "Krish Patel", font=font("app/fonts/quad-slab.woff2", 88), fill=col)
-    d.text((66 + off, 340 + off), "CS + Statistics at Duke University", font=font("app/fonts/quad-slab-text.woff2", 32), fill=col)
+    d.text((66 + off, 340 + off), "Computer Science at Duke University", font=font("app/fonts/quad-slab-text.woff2", 32), fill=col)
 og.convert("RGB").quantize(200, dither=0).save("app/opengraph-image.png", optimize=True)
 
 face = layer("avatar").crop((0, 0, 148, 172)).resize((37, 43), 0)
