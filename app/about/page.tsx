@@ -31,7 +31,7 @@ export default function AboutPage() {
 
   return (
     <main>
-      <AreaHeader title="About Me" place="Abele Quad" view={{ x: 460, y: 212 }}>
+      <AreaHeader title="About Me" place="Krish" view={{ x: 418, y: 248 }} krish>
         A bit about who I am and what I like building.
       </AreaHeader>
 
