@@ -49,7 +49,7 @@ function Entry({ entry }: { entry: ExperienceEntry }) {
 export default function ExperiencePage() {
   return (
     <main>
-      <AreaHeader title="Experience" place="Perkins + Rubenstein Libraries" view={{ x: 690, y: 170 }}>
+      <AreaHeader title="Experience" place="Duke Chapel" view={{ x: 480, y: 52 }}>
         My journey so far.
       </AreaHeader>
 

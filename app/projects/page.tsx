@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <main>
-      <AreaHeader title="Projects" place="Duke Chapel" view={{ x: 480, y: 52 }}>
+      <AreaHeader title="Projects" place="Perkins + Rubenstein Libraries" view={{ x: 690, y: 170 }}>
         A few things I&apos;ve built while learning, exploring, and sometimes breaking stuff.
       </AreaHeader>
       <div className="mx-auto grid w-full max-w-5xl gap-5 px-5 py-14 md:grid-cols-2">
