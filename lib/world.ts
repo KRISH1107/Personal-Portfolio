@@ -27,7 +27,7 @@ export const places: Place[] = [
   },
   {
     id: "union",
-    place: "West Campus Union",
+    place: "Brodhead Center, West Union",
     section: "Contact",
     href: "/contact",
     line: "The place to meet up. Send me a message and say hi.",

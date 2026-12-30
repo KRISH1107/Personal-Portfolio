@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main>
-      <AreaHeader title="Contact" place="West Campus Union" view={{ x: 310, y: 222 }}>
+      <AreaHeader title="Contact" place="Brodhead Center, West Union" view={{ x: 310, y: 222 }}>
         Working on something interesting, or just want to say hi? The inbox is open.
       </AreaHeader>
       <div className="mx-auto w-full max-w-2xl px-5 py-14">
