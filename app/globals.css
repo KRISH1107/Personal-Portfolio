@@ -74,6 +74,11 @@ button:not(:disabled),
   outline: 3px solid var(--color-gold);
   outline-offset: 3px;
 }
+/* sections take focus only so Tab continues from them */
+.world-section:focus-visible,
+.hero:focus-visible {
+  outline: none;
+}
 
 ::selection {
   background: var(--color-gold);
@@ -941,10 +946,6 @@ button:hover > .caret:not(.caret-left) {
   }
 }
 /* Home page sections: each banner lands under the sticky nav, like a page header */
-.world-section:focus-visible,
-.hero:focus-visible {
-  outline: none;
-}
 .world-section {
   scroll-margin-top: calc(-1 * var(--nav-h) - 1rem);
 }
