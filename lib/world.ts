@@ -19,7 +19,7 @@ export type Place = {
 export const places: Place[] = [
   {
     id: "union",
-    place: "Brodhead Center, West Union",
+    place: "Brodhead Center",
     section: "Contact",
     href: "/contact",
     line: "The place to meet up. Send me a message and say hi.",
