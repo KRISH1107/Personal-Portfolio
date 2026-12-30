@@ -18,7 +18,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               {project.title}
             </Link>
           </h3>
-          <p className="mt-1 leading-snug text-zinc-200">{project.blurb}</p>
+          <p className="mt-1 leading-snug wrap-anywhere text-zinc-200">{project.blurb}</p>
         </div>
       </div>
       <ul className="flex flex-wrap gap-2.5 px-2">

@@ -158,11 +158,7 @@ export default function CampusHero({ xp }: { xp: number }) {
           <div>
             <p className="hud-name font-bold uppercase">{profile.name}</p>
             <p className="mt-1">{profile.school}</p>
-            <p>
-              <abbr title={profile.major} className="no-underline">
-                {profile.majorShort}
-              </abbr>
-            </p>
+            <p>{profile.major}</p>
           </div>
           <p className="hud-name font-bold" title={`Level ${profile.level}: one per year at Duke`}>
             LV.{String(profile.level).padStart(2, "0")}
@@ -199,9 +195,9 @@ export default function CampusHero({ xp }: { xp: number }) {
         <div className="hero-copy ui ui-left">
           <h1>Hi, I’m Krish.</h1>
           <p className="hero-sub">
-            <span>I&apos;m a {profile.year} CS + Stats student </span>
+            <span>I&apos;m a {profile.year} {profile.major} </span>
             <span>
-              at <span className="text-sky">Duke University</span>.
+              student at <span className="text-sky">Duke University</span>.
               <i className="hero-cursor" aria-hidden="true" />
             </span>
           </p>
