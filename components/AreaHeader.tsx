@@ -8,10 +8,12 @@ type AreaHeaderProps = {
   children?: ReactNode;
   /** Centre column and top row of the artwork crop, in grid pixels */
   view: { x: number; y: number };
+  /** Show the character standing on the overlook wall */
+  krish?: boolean;
 };
 
 /** Page header: a close-up of the same campus artwork the home page uses. */
-export default function AreaHeader({ title, place, children, view }: AreaHeaderProps) {
+export default function AreaHeader({ title, place, children, view, krish }: AreaHeaderProps) {
   const style = {
     "--ax": view.x / GRID.w,
     // vertical offsets are relative to the art *width* because --k is a width
@@ -19,7 +21,8 @@ export default function AreaHeader({ title, place, children, view }: AreaHeaderP
   } as CSSProperties;
 
   return (
-    <header className="area" style={style}>
+    <header className="area" data-krish={krish || undefined} style={style}>
+      {krish ? <div className="krish area-krish" aria-hidden="true" /> : null}
       <div className="mx-auto w-full max-w-5xl px-5 pb-5">
         <p className="font-bold text-gold">{place}</p>
         <h1 className="text-5xl sm:text-6xl">{title}</h1>

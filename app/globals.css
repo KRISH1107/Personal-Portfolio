@@ -900,7 +900,7 @@ button:hover > .caret:not(.caret-left) {
     var(--k) auto,
     var(--k) calc(var(--k) * 122 / 836);
   /* centred on the place, but never past the edge of the artwork */
-  --x: clamp(100vw - var(--k), 50vw - var(--k) * var(--ax), 0px);
+  --x: clamp(100vw - var(--k), var(--at, 50vw) - var(--k) * var(--ax), 0px);
   background-position: var(--x) calc(-1 * var(--k) * var(--ay));
   background-repeat: no-repeat;
 }
@@ -908,6 +908,29 @@ button:hover > .caret:not(.caret-left) {
   .area {
     --k: 3344px;
   }
+}
+/* About Me: pulled back so the whole character fits, standing clear of the title */
+.area[data-krish] {
+  --k: 1672px;
+  --at: calc(100vw - 52px);
+}
+@media (min-width: 640px) {
+  .area[data-krish] {
+    --at: 66vw;
+  }
+}
+@media (min-width: 1672px) {
+  .area[data-krish] {
+    --k: max(2508px, 100vw);
+    height: 24.5rem;
+  }
+}
+.area > .area-krish {
+  position: absolute;
+  z-index: 0;
+  left: calc(var(--x) + var(--k) * 394 / 836);
+  top: calc(var(--k) * (284 / 836 - var(--ay)));
+  width: calc(var(--k) * 48 / 836);
 }
 .area::after {
   content: "";
