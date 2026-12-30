@@ -54,7 +54,7 @@ export default async function ProjectDetailPage({
       <AreaHeader title={project.title} place="Perkins + Rubenstein Libraries" view={{ x: 690, y: 170 }} />
 
       <div className="mx-auto w-full max-w-5xl px-5 py-12">
-        <Link href="/projects" className="mb-6 inline-flex items-center gap-2 font-bold text-sky hover:text-gold">
+        <Link href="/#projects" className="mb-6 inline-flex items-center gap-2 font-bold text-sky hover:text-gold">
           <span className="caret caret-left" aria-hidden="true" />
           Back to projects
         </Link>

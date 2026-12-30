@@ -74,6 +74,11 @@ button:not(:disabled),
   outline: 3px solid var(--color-gold);
   outline-offset: 3px;
 }
+/* sections take focus only so Tab continues from them */
+.world-section:focus-visible,
+.hero:focus-visible {
+  outline: none;
+}
 
 ::selection {
   background: var(--color-gold);
@@ -164,6 +169,9 @@ a.frame-btn:focus-visible {
 .caret-left {
   transform: scaleX(-1);
 }
+.caret-down {
+  transform: rotate(90deg);
+}
 a:hover > .caret,
 button:hover > .caret:not(.caret-left) {
   animation: nudge 0.5s steps(2) infinite alternate;
@@ -209,7 +217,7 @@ button:hover > .caret:not(.caret-left) {
 .nav-link:hover {
   color: #8fcbff;
 }
-.nav-link[aria-current="page"] {
+.nav-link[aria-current="true"] {
   color: var(--color-sky);
 }
 .nav-link::after {
@@ -222,7 +230,7 @@ button:hover > .caret:not(.caret-left) {
   transition: transform 0.18s steps(4);
 }
 .nav-link:hover::after,
-.nav-link[aria-current="page"]::after {
+.nav-link[aria-current="true"]::after {
   transform: scaleX(1);
 }
 .nav-icon {
@@ -476,6 +484,17 @@ button:hover > .caret:not(.caret-left) {
   font-size: 0.85rem;
   margin-left: 0.5rem;
 }
+/* the headline, nav or quest panel sits just above these, so their labels hang below */
+[data-explore="false"] .place:is([data-place="union"], [data-place="chapel"], [data-place="horizon"]) .place-label {
+  top: calc(100% + 7px);
+  bottom: auto;
+}
+/* squarer windows crop the right of the scene: pull these labels back in */
+@media (max-aspect-ratio: 3/2) {
+  [data-explore="false"] .place:is([data-place="library"], [data-place="academic"]) .place-label {
+    transform: translateX(-80%);
+  }
+}
 .place:hover .place-label,
 .place[aria-pressed="true"] .place-label {
   opacity: 1;
@@ -685,6 +704,10 @@ button:hover > .caret:not(.caret-left) {
   }
 }
 
+.scroll-cue {
+  display: none;
+}
+
 @media (min-width: 640px) and (max-width: 1023.9px) {
   .card-sub,
   .card .caret {
@@ -743,7 +766,7 @@ button:hover > .caret:not(.caret-left) {
   }
   .hero-copy {
     left: calc(80 * var(--u));
-    top: 27.2%;
+    top: calc(27.2% - 24 * var(--u));
   }
   .hero h1 {
     font-size: calc(74 * var(--u));
@@ -796,6 +819,19 @@ button:hover > .caret:not(.caret-left) {
     width: calc(104 * var(--u));
     height: calc(100 * var(--u));
     margin-left: calc(-4 * var(--u));
+  }
+  .hero-layout > .scroll-cue {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    left: 50%;
+    bottom: calc(14 * var(--u));
+    translate: -50% 0;
+    font-size: max(calc(19 * var(--u)), 13px);
+    line-height: 1.4;
+    font-weight: 700;
+    text-shadow: 2px 2px 0 #000a2c;
+    pointer-events: none;
   }
   .card-art[data-art="chapel"] {
     width: calc(120 * var(--u));
@@ -909,6 +945,19 @@ button:hover > .caret:not(.caret-left) {
     --k: 3344px;
   }
 }
+/* Home page sections: each banner lands under the sticky nav, like a page header */
+.world-section {
+  scroll-margin-top: calc(-1 * var(--nav-h) - 1rem);
+}
+.world-section .area {
+  margin-top: 0;
+  border-top: 4px solid #4a72d8;
+}
+/* tall enough that Contact can reach the top of the screen */
+.world-section:last-child {
+  min-height: calc(100svh - 4rem);
+}
+
 /* About Me: pulled back so the whole character fits, standing clear of the title */
 .area[data-krish] {
   --k: 1672px;
@@ -944,7 +993,7 @@ button:hover > .caret:not(.caret-left) {
   position: relative;
   z-index: 1;
 }
-.area h1,
+.area :is(h1, h2),
 .display {
   font-family: var(--font-slab), serif;
   font-weight: 700;

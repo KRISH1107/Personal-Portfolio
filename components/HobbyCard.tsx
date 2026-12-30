@@ -7,7 +7,7 @@ export default function HobbyCard({ hobby }: { hobby: Hobby }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`/art/item-${hobby.slug}.png`} alt="" width={72} height={72} className="pixelated ml-1 shrink-0" />
       <div className="flex-1">
-        <h3 className="title text-xl">
+        <h4 className="title text-xl">
           {hobby.href ? (
             <Link href={hobby.href} className="after:absolute after:inset-0">
               {hobby.title}
@@ -15,7 +15,7 @@ export default function HobbyCard({ hobby }: { hobby: Hobby }) {
           ) : (
             hobby.title
           )}
-        </h3>
+        </h4>
         <p className="leading-snug text-zinc-200">{hobby.blurb}</p>
       </div>
       {hobby.href ? <span className="caret mr-1 text-sky" aria-hidden="true" /> : null}

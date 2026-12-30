@@ -1,17 +1,17 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import SectionLink from "@/components/SectionLink";
 import { profile } from "@/lib/profile";
 import { GRID, places, type Place } from "@/lib/world";
 
 const START = places.findIndex((place) => place.id === "chapel");
 
 const cards = [
-  { href: "/experience", art: "chapel", title: "Experience", sub: "My journey so far" },
-  { href: "/projects", art: "books", title: "Projects", sub: "Explore what I've built" },
-  { href: "/skills", art: "skills", title: "Skills", sub: "What I work with" },
-  { href: "/about", art: "about", title: "About Me", sub: "Learn more about me" },
+  { href: "/#experience", art: "chapel", title: "Experience", sub: "My journey so far" },
+  { href: "/#projects", art: "books", title: "Projects", sub: "Explore what I've built" },
+  { href: "/#skills", art: "skills", title: "Skills", sub: "What I work with" },
+  { href: "/#about", art: "about", title: "About Me", sub: "Learn more about me" },
 ];
 
 const fireflies = [
@@ -64,8 +64,16 @@ export default function CampusHero({ xp }: { xp: number }) {
         stop();
       }
     };
+    // scrolling on to the next section ends the tour and frees the arrow keys
+    const onScroll = () => {
+      if (window.scrollY > window.innerHeight * 0.6) setExploring(false);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [exploring, move, stop]);
 
   const focusX = exploring ? (place.box.x + place.box.w / 2) / GRID.w : 0.53;
@@ -77,7 +85,7 @@ export default function CampusHero({ xp }: { xp: number }) {
   const zoom = exploring && isKrish ? { "--z": 1.7 } : null;
 
   return (
-    <section className="hero" data-explore={exploring} aria-label="Duke West Campus at sunset">
+    <section id="home" className="hero" data-explore={exploring} aria-label="Duke West Campus at sunset">
       <div className="scene">
         <div className="stage" style={{ "--fx": focusX, "--ty": panY, ...zoom } as CSSProperties}>
           <div className="sky-band" />
@@ -134,7 +142,7 @@ export default function CampusHero({ xp }: { xp: number }) {
                 {label}
               </button>
             ) : (
-              <Link
+              <SectionLink
                 key={item.id}
                 href={item.href}
                 className="place"
@@ -144,7 +152,7 @@ export default function CampusHero({ xp }: { xp: number }) {
                 aria-hidden="true"
               >
                 {label}
-              </Link>
+              </SectionLink>
             );
           })}
         </div>
@@ -176,8 +184,8 @@ export default function CampusHero({ xp }: { xp: number }) {
           </div>
         </section>
 
-        <Link
-          href="/projects"
+        <SectionLink
+          href="/#projects"
           className="hud-quest frame ui ui-right hidden px-1 sm:max-lg:absolute sm:max-lg:right-6 sm:max-lg:top-6 sm:block"
         >
           <span className="flex items-center gap-2 font-bold text-gold">
@@ -190,7 +198,7 @@ export default function CampusHero({ xp }: { xp: number }) {
             {profile.quest}
             <span className="caret" aria-hidden="true" />
           </span>
-        </Link>
+        </SectionLink>
 
         <div className="hero-copy ui ui-left">
           <h1>Hi, I’m Krish.</h1>
@@ -214,7 +222,7 @@ export default function CampusHero({ xp }: { xp: number }) {
 
         <nav className="cards ui ui-down" aria-label="Portfolio areas">
           {cards.map((card) => (
-            <Link key={card.href} href={card.href} className="card frame frame-card">
+            <SectionLink key={card.href} href={card.href} className="card frame frame-card">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 className="card-art"
@@ -227,9 +235,13 @@ export default function CampusHero({ xp }: { xp: number }) {
                 <span className="card-sub">{card.sub}</span>
               </span>
               <span className="caret" aria-hidden="true" />
-            </Link>
+            </SectionLink>
           ))}
         </nav>
+
+        <span className="scroll-cue ui" aria-hidden="true">
+          Scroll <span className="caret caret-down" />
+        </span>
       </div>
 
       {exploring ? (
@@ -245,10 +257,10 @@ export default function CampusHero({ xp }: { xp: number }) {
             </div>
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-2 px-1 sm:px-3">
-            <Link ref={enterRef} href={place.href} className="btn frame frame-btn">
+            <SectionLink ref={enterRef} href={place.href} className="btn frame frame-btn" onClick={() => setExploring(false)}>
               <span className="caret" aria-hidden="true" />
               Enter
-            </Link>
+            </SectionLink>
             <button type="button" className="btn frame frame-card" onClick={() => move(-1)} aria-label="Previous place">
               <span className="caret caret-left my-1" aria-hidden="true" />
             </button>

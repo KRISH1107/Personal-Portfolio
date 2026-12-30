@@ -19,6 +19,7 @@ npm run lint
 | Skills | `lib/skills.ts` ("used in" links come from project tags) |
 | Name, year, level, current quest | `lib/profile.ts` (bump `level` and `year` each fall) |
 | Campus hotspots in explore mode | `lib/world.ts` |
+| Order of the home page sections | `app/page.tsx` + `navLinks` in `components/Navbar.tsx` |
 | Links | `lib/socials.ts` |
 | Travel map | `lib/travel.ts` |
 

@@ -1,21 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import AreaHeader from "@/components/AreaHeader";
 import { projectsUsing, skillGroups } from "@/lib/skills";
 
-const description = "The languages, frameworks and ML tools Krish Patel works with, and where each one has been used.";
-
-export const metadata: Metadata = {
-  title: "Skills",
-  description,
-  alternates: { canonical: "/skills" },
-  openGraph: { title: "Skills", description, url: "/skills" },
-};
-
-export default function SkillsPage() {
+export default function SkillsSection() {
   return (
-    <main>
-      <AreaHeader title="Skills" place="Academic Quad" view={{ x: 690, y: 262 }}>
+    <section id="skills" className="world-section" aria-labelledby="skills-title">
+      <AreaHeader id="skills-title" title="Skills" place="Academic Quad" view={{ x: 690, y: 262 }}>
         What I work with, and the projects where I&apos;ve put it to use.
       </AreaHeader>
 
@@ -23,7 +13,7 @@ export default function SkillsPage() {
         {skillGroups.map((group) => (
           <section key={group.title} className="frame frame-card">
             <div className="px-2 py-1">
-              <h2 className="title text-2xl">{group.title}</h2>
+              <h3 className="title text-2xl">{group.title}</h3>
               <p className="text-zinc-300">{group.note}</p>
               <ul className="mt-4 flex flex-col">
                 {group.skills.map((skill) => {
@@ -53,6 +43,6 @@ export default function SkillsPage() {
           </section>
         ))}
       </div>
-    </main>
+    </section>
   );
 }
