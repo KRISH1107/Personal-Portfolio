@@ -68,7 +68,7 @@ export default function AboutPage() {
         </section>
 
         <h2 className="display mt-14 mb-6 text-3xl">Side quests</h2>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5">
           {hobbies.map((hobby) => (
             <HobbyCard key={hobby.slug} hobby={hobby} />
           ))}

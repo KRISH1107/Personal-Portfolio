@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import AreaHeader from "@/components/AreaHeader";
-import HobbiesTabs from "@/components/sports/HobbiesTabs";
 import TravelMap from "@/components/TravelMap";
 
 export const metadata: Metadata = {
   title: "Hobbies",
   description:
-    "Things I enjoy outside of code — travel, sports power rankings, and more.",
+    "Things I enjoy outside of code, starting with every country I've visited.",
   alternates: { canonical: "/hobbies" },
   openGraph: {
     title: "Hobbies",
     description:
-      "Things I enjoy outside of code — travel, sports power rankings, and more.",
+      "Things I enjoy outside of code, starting with every country I've visited.",
     url: "/hobbies",
   },
 };
@@ -23,8 +22,6 @@ export default function HobbiesPage() {
         A few things I care about when I&apos;m not shipping code.
       </AreaHeader>
       <div className="mx-auto w-full max-w-5xl px-5 py-12">
-
-      <HobbiesTabs />
 
       <section id="travel" className="scroll-mt-24">
         <header className="mb-8 flex flex-col gap-3">

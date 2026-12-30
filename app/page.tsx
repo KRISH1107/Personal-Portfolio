@@ -41,7 +41,7 @@ export default function Home() {
         <h2 id="side-quests" className="display mb-6 text-4xl">
           Side quests
         </h2>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5">
           {hobbies.map((hobby) => (
             <HobbyCard key={hobby.slug} hobby={hobby} />
           ))}
