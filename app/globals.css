@@ -513,11 +513,12 @@ button:hover > .caret:not(.caret-left) {
 .place[aria-pressed="true"]::after {
   opacity: 1;
 }
-[data-explore="false"] .place {
+/* small and touch screens only keep the character clickable */
+[data-explore="false"] .place:not([data-place="krish"]) {
   display: none;
 }
 @media (hover: hover) and (min-width: 1024px) {
-  [data-explore="false"] .place {
+  [data-explore="false"] .place:not([data-place="krish"]) {
     display: block;
   }
 }

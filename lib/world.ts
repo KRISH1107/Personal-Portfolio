@@ -34,12 +34,13 @@ export const places: Place[] = [
     box: { x: 247, y: 238, w: 124, h: 72 },
   },
   {
-    id: "quad",
-    place: "Abele Quad",
+    // the character on the overlook wall; box matches `.krish` in globals.css
+    id: "krish",
+    place: "Krish",
     section: "About Me",
     href: "/about",
-    line: "Pull up a patch of grass and find out who I am when I'm not shipping code.",
-    box: { x: 402, y: 243, w: 116, h: 46 },
+    line: "That's me, taking in the view. Find out who I am when I'm not shipping code.",
+    box: { x: 394, y: 284, w: 48, h: 90 },
   },
   {
     id: "chapel",

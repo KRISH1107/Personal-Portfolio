@@ -71,12 +71,15 @@ export default function CampusHero({ xp }: { xp: number }) {
   const focusX = exploring ? (place.box.x + place.box.w / 2) / GRID.w : 0.53;
 
   // pan down towards places high in the picture, up towards low ones
-  const panY = place.box.y < 230 ? 1 : 0.5;
+  const isKrish = place.id === "krish";
+  const panY = isKrish ? 0 : place.box.y < 230 ? 1 : 0.5;
+  // the stage scales from its bottom edge, so a closer zoom lifts the character above the dialogue
+  const zoom = exploring && isKrish ? { "--z": 1.7 } : null;
 
   return (
     <section className="hero" data-explore={exploring} aria-label="Duke West Campus at sunset">
       <div className="scene">
-        <div className="stage" style={{ "--fx": focusX, "--ty": panY } as CSSProperties}>
+        <div className="stage" style={{ "--fx": focusX, "--ty": panY, ...zoom } as CSSProperties}>
           <div className="sky-band" />
           <div className="clouds" />
           {/* Pre-scaled pixel art: next/image would resample and blur the grid. */}
@@ -135,6 +138,7 @@ export default function CampusHero({ xp }: { xp: number }) {
                 key={item.id}
                 href={item.href}
                 className="place"
+                data-place={item.id}
                 style={placeStyle(item)}
                 tabIndex={-1}
                 aria-hidden="true"
