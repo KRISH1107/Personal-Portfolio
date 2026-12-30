@@ -161,13 +161,13 @@ chapel = np.dstack([g[377:438, 50:110], np.full((61, 60), 255)])
 light = chapel[..., 0] > 88
 chapel[:8][~light[:8]] = 0
 chapel[8:11][~light[8:11]] = (*g[389, 52], 255)
-save(chapel, "icon-projects", (4,))
+save(chapel, "icon-chapel", (4,))
 
 books = cut((243, 389, 299, 439))
 r, b = books[..., 0].astype(int), books[..., 2].astype(int)
 by, bx = np.mgrid[0:50, 0:56]
 books[(by < 32) & (r < 24) & (b - books[..., 1] > 26) & (bx + by < 34)] = 0
-save(books, "icon-experience", (4,))
+save(books, "icon-books", (4,))
 
 face = cut((35, 50, 72, 93))
 shut = face.copy()

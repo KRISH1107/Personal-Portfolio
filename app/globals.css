@@ -675,6 +675,15 @@ button:hover > .caret:not(.caret-left) {
   margin-left: auto;
   color: #7cc0ff;
 }
+@media (max-width: 359.9px) {
+  .card {
+    gap: 0.3rem;
+  }
+  .card-art {
+    width: 28px;
+    height: 28px;
+  }
+}
 
 @media (min-width: 640px) and (max-width: 1023.9px) {
   .card-sub,
@@ -788,7 +797,7 @@ button:hover > .caret:not(.caret-left) {
     height: calc(100 * var(--u));
     margin-left: calc(-4 * var(--u));
   }
-  .card-art[data-art="projects"] {
+  .card-art[data-art="chapel"] {
     width: calc(120 * var(--u));
     height: calc(122 * var(--u));
     margin: calc(-22 * var(--u)) calc(-2 * var(--u)) 0 calc(-10 * var(--u));
